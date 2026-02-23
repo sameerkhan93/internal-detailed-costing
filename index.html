@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔒 INTERNAL: Morphe Labs Business Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e0e6ed;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Confidential Banner */
+        .confidential-banner {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.5);
+        }
+
+        .confidential-banner .blink {
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.5; }
+        }
+
+        /* Header with Logo */
+        .header {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #dc2626;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('Background_Images__1_.PNG') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 50%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 4rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section.internal {
+            border: 2px solid #dc2626;
+            background: rgba(220, 38, 38, 0.05);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #8892a6;
+            margin-bottom: 2rem;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: rgba(220, 38, 38, 0.1);
+            border-left: 4px solid #dc2626;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        .info-box.success {
+            background: rgba(34, 197, 94, 0.1);
+            border-left-color: #22c55e;
+        }
+
+        .info-box.warning {
+            background: rgba(234, 179, 8, 0.1);
+            border-left-color: #eab308;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th {
+            background: rgba(220, 38, 38, 0.2);
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .data-table td {
+            color: #b8c5d6;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .highlight-red {
+            color: #dc2626;
+            font-weight: 700;
+        }
+
+        .highlight-green {
+            color: #22c55e;
+            font-weight: 700;
+        }
+
+        .highlight-yellow {
+            color: #eab308;
+            font-weight: 700;
+        }
+
+        /* Cost Breakdown Cards */
+        .cost-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .cost-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .cost-card h3 {
+            color: #dc2626;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cost-card .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #e0e6ed;
+            margin-bottom: 0.5rem;
+        }
+
+        .cost-card .label {
+            color: #8892a6;
+            font-size: 0.9rem;
+        }
+
+        /* Vendor Section */
+        .vendor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .vendor-card {
+            background: rgba(220, 38, 38, 0.1);
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .vendor-card h3 {
+            color: #dc2626;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vendor-card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e0e6ed;
+            margin: 1rem 0;
+        }
+
+        /* Profit Analysis */
+        .profit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .profit-card {
+            background: rgba(34, 197, 94, 0.1);
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .profit-card h3 {
+            color: #22c55e;
+            margin-bottom: 1rem;
+        }
+
+        .profit-card .profit-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #22c55e;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Strategy Section */
+        .strategy-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .strategy-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 4px solid #dc2626;
+            border-radius: 8px;
+        }
+
+        .strategy-list li strong {
+            color: #dc2626;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 2rem 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .logo {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confidential Banner -->
+    <div class="confidential-banner">
+        <span class="blink">🔒</span> CONFIDENTIAL - FOR INTERNAL USE ONLY - DO NOT SHARE WITH CLIENTS <span class="blink">🔒</span>
+    </div>
+
+    <!-- Header with Logo -->
+    <header class="header">
+        <div class="header-content">
+            <img src="Morphe_Labs.png" alt="Morphe Labs" class="logo">
+            <span style="color: #dc2626; font-size: 1.5rem; font-weight: 700;">INTERNAL ANALYSIS</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🔒 Morphe Labs AI Voice Agent System</h1>
+            <p>INTERNAL BUSINESS ANALYSIS & PRICING STRATEGY</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Executive Summary -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 Internal Executive Summary</h2>
+            <p class="section-subtitle">Complete cost structure with 25% profit margin strategy</p>
+
+            <div class="info-box">
+                <h3 style="color: #dc2626; margin-bottom: 1rem;">⚠️ CRITICAL: White-Label Strategy</h3>
+                <p><strong>NEVER</strong> mention the following vendor names to clients:</p>
+                <ul style="margin-top: 1rem; margin-left: 2rem; color: #e0e6ed;">
+                    <li><strong>Retell AI</strong> - Core voice agent platform</li>
+                    <li><strong>GoHighLevel</strong> - CRM and workflow automation</li>
+                    <li><strong>ElevenLabs</strong> - Premium voice generation</li>
+                    <li><strong>OpenAI GPT-4.1</strong> - Language model</li>
+                    <li><strong>Twilio/Telnyx</strong> - Telephony carriers</li>
+                </ul>
+                <p style="margin-top: 1rem; color: #fca5a5;">Always refer to the system as <strong>"Our AI System"</strong> or <strong>"Our Custom AI Voice Agent System"</strong> to maintain competitive advantage and pricing power.</p>
+            </div>
+
+            <div class="info-box success">
+                <h3 style="color: #22c55e; margin-bottom: 1rem;">🎯 Morphe Labs Pricing Strategy</h3>
+                <p style="color: #e0e6ed;"><strong>Target Profit Margin: 25%</strong></p>
+                <ul style="margin-top: 1rem; margin-left: 2rem; color: #e0e6ed;">
+                    <li>Per-minute margin: 26.5% ($0.045 profit on $0.17 rate)</li>
+                    <li>Setup package margin: 25% target</li>
+                    <li>Scalable model with fixed platform costs</li>
+                    <li>High-value consulting positioned pricing</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Platform Architecture -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 Platform Architecture & Vendors</h2>
+            <p class="section-subtitle">Our technology stack and actual vendor costs</p>
+
+            <div class="vendor-grid">
+                <div class="vendor-card">
+                    <h3>Retell AI</h3>
+                    <p style="color: #8892a6; margin-bottom: 1rem;">Core Voice Agent Platform</p>
+                    <div class="price">$0.07/min</div>
+                    <p style="color: #8892a6; font-size: 0.9rem;">Base pay-as-you-go</p>
+                </div>
+
+                <div class="vendor-card">
+                    <h3>GoHighLevel</h3>
+                    <p style="color: #8892a6; margin-bottom: 1rem;">CRM & Automation</p>
+                    <div class="price">$297/mo</div>
+                    <p style="color: #8892a6; font-size: 0.9rem;">Only fixed monthly cost</p>
+                </div>
+
+                <div class="vendor-card">
+                    <h3>ElevenLabs (included)</h3>
+                    <p style="color: #8892a6; margin-bottom: 1rem;">Premium Voice TTS</p>
+                    <div class="price">$0.070/min</div>
+                    <p style="color: #8892a6; font-size: 0.9rem;">Part of Retell pricing</p>
+                </div>
+
+                <div class="vendor-card">
+                    <h3>OpenAI GPT-4.1</h3>
+                    <p style="color: #8892a6; margin-bottom: 1rem;">LLM Processing</p>
+                    <div class="price">$0.045/min</div>
+                    <p style="color: #8892a6; font-size: 0.9rem;">≤3500 tokens per call</p>
+                </div>
+            </div>
+
+            <div class="info-box warning">
+                <h3 style="color: #eab308; margin-bottom: 1rem;">📊 Retell AI Complete Pricing Model</h3>
+                <p><strong>Pay-as-you-go</strong> - No fixed monthly subscription from Retell</p>
+                <ul style="margin: 1rem 0 1rem 2rem; color: #e0e6ed;">
+                    <li><strong>Voice AI Base:</strong> $0.07/min (includes STT + basic TTS)</li>
+                    <li><strong>Phone Numbers:</strong> $2/month (basic), $5/month (toll-free)</li>
+                    <li><strong>Knowledge Base:</strong> $8/month after first 10 free</li>
+                    <li><strong>Concurrency:</strong> $8/month per concurrent call after first 20 free</li>
+                    <li><strong>SMS Services:</strong> $20/month</li>
+                    <li><strong>Enterprise Volume:</strong> As low as $0.05/min</li>
+                </ul>
+                <p style="margin-top: 1rem; color: #fde047;"><strong>Typical Monthly Range:</strong> $350-$1,000 depending on call volume and services used</p>
+            </div>
+        </section>
+
+        <!-- Internal Cost Structure -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 Complete Cost Structure with 25% Margin</h2>
+            <p class="section-subtitle">Actual wholesale costs and Morphe Labs pricing</p>
+
+            <h3 style="color: #dc2626; margin: 2rem 0 1rem;">Fixed Monthly Costs</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Platform/Service</th>
+                        <th>Monthly Cost</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GoHighLevel SaaS Pro</td>
+                        <td class="highlight-red">$297</td>
+                        <td>Covers ALL clients on platform</td>
+                    </tr>
+                    <tr>
+                        <td>Retell AI Phone Numbers (per client)</td>
+                        <td class="highlight-red">$2-5</td>
+                        <td>Per phone number/client</td>
+                    </tr>
+                    <tr style="background: rgba(220, 38, 38, 0.1);">
+                        <td><strong>Total Fixed Base Cost</strong></td>
+                        <td class="highlight-red"><strong>~$300/month</strong></td>
+                        <td>Plus ~$3/client for phone numbers</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #dc2626; margin: 3rem 0 1rem;">Per-Minute Variable Costs</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Cost Component</th>
+                        <th>Cost/Minute</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Retell AI Base (includes ElevenLabs voice)</td>
+                        <td class="highlight-red">$0.070</td>
+                        <td>STT + Premium TTS</td>
+                    </tr>
+                    <tr>
+                        <td>OpenAI GPT-4.1 (LLM)</td>
+                        <td class="highlight-red">$0.045</td>
+                        <td>≤3500 tokens/call</td>
+                    </tr>
+                    <tr>
+                        <td>Telephony (Twilio/Telnyx average)</td>
+                        <td class="highlight-red">$0.010</td>
+                        <td>Blended inbound/outbound</td>
+                    </tr>
+                    <tr style="background: rgba(234, 179, 8, 0.1);">
+                        <td><strong>TOTAL INTERNAL COST PER MINUTE</strong></td>
+                        <td class="highlight-yellow"><strong>$0.125/min</strong></td>
+                        <td><strong>Our actual wholesale cost</strong></td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.1);">
+                        <td><strong>MORPHE LABS CLIENT RATE (with 25% margin)</strong></td>
+                        <td class="highlight-green"><strong>$0.17/min</strong></td>
+                        <td><strong>Customer-facing price</strong></td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.15);">
+                        <td><strong>GROSS PROFIT PER MINUTE</strong></td>
+                        <td class="highlight-green"><strong>$0.045/min</strong></td>
+                        <td><strong>26.5% margin (rounded up from 25%)</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cost-cards">
+                <div class="cost-card">
+                    <h3>Our Real Cost</h3>
+                    <div class="amount">$0.125</div>
+                    <div class="label">Per minute (all-in)</div>
+                </div>
+
+                <div class="cost-card">
+                    <h3>Client Rate</h3>
+                    <div class="amount" style="color: #22c55e;">$0.17</div>
+                    <div class="label">Clean round number</div>
+                </div>
+
+                <div class="cost-card">
+                    <h3>Profit Margin</h3>
+                    <div class="amount" style="color: #22c55e;">26.5%</div>
+                    <div class="label">$0.045 per minute profit</div>
+                </div>
+            </div>
+
+            <div class="info-box success">
+                <h3 style="color: #22c55e; margin-bottom: 1rem;">💡 Pricing Strategy Rationale</h3>
+                <p style="color: #e0e6ed;">We charge $0.17/min (instead of exact 25% markup of $0.167) for:</p>
+                <ul style="margin-top: 1rem; margin-left: 2rem; color: #e0e6ed;">
+                    <li>Clean, round number for invoicing</li>
+                    <li>Slightly better margin (26.5% vs 25%)</li>
+                    <li>Room for volume discounts if needed</li>
+                    <li>Still highly competitive vs market ($0.20-0.30/min typical)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Updated Monthly Revenue Examples -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 Monthly Recurring Revenue Analysis</h2>
+            <p class="section-subtitle">Based on 3-5 minute average call duration and $0.17/min rate</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Monthly Calls</th>
+                        <th>Avg Duration</th>
+                        <th>Total Minutes</th>
+                        <th>Client Bill</th>
+                        <th>Our Cost</th>
+                        <th>Monthly Profit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>500 calls</td>
+                        <td>4 min</td>
+                        <td>2,000 min</td>
+                        <td>$340</td>
+                        <td class="highlight-red">$250</td>
+                        <td class="highlight-green">$90</td>
+                    </tr>
+                    <tr>
+                        <td>1,000 calls</td>
+                        <td>4 min</td>
+                        <td>4,000 min</td>
+                        <td>$680</td>
+                        <td class="highlight-red">$500</td>
+                        <td class="highlight-green">$180</td>
+                    </tr>
+                    <tr>
+                        <td>5,000 calls</td>
+                        <td>4 min</td>
+                        <td>20,000 min</td>
+                        <td>$3,400</td>
+                        <td class="highlight-red">$2,500</td>
+                        <td class="highlight-green">$900</td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.1);">
+                        <td><strong>10,000 calls</strong></td>
+                        <td><strong>4 min</strong></td>
+                        <td><strong>40,000 min</strong></td>
+                        <td><strong>$6,800</strong></td>
+                        <td class="highlight-red"><strong>$5,000</strong></td>
+                        <td class="highlight-green"><strong>$1,800</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <h3 style="color: #dc2626; margin-bottom: 1rem;">📊 Key Metrics per 10,000 Monthly Calls</h3>
+                <ul style="margin-left: 2rem; color: #e0e6ed;">
+                    <li>Monthly revenue: $6,800</li>
+                    <li>Monthly cost: $5,000 (usage) + $300 (platform) = $5,300</li>
+                    <li>Net profit: $1,500/month per client</li>
+                    <li>Annual profit per client: $18,000</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Setup Cost Analysis with New Pricing -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 New Package Pricing Analysis (25% Margin)</h2>
+            <p class="section-subtitle">Updated pricing structure with maintained profit margins</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Client Price</th>
+                        <th>Internal Cost (75%)</th>
+                        <th>Gross Profit (25%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Inbound Only</td>
+                        <td>$2,500 - $5,500</td>
+                        <td class="highlight-red">$1,875 - $4,125</td>
+                        <td class="highlight-green">$625 - $1,375</td>
+                    </tr>
+                    <tr>
+                        <td>Outbound Only</td>
+                        <td>$6,000 - $10,000</td>
+                        <td class="highlight-red">$4,500 - $7,500</td>
+                        <td class="highlight-green">$1,500 - $2,500</td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.1);">
+                        <td><strong>Full System (Best)</strong></td>
+                        <td><strong>$10,000 - $15,000</strong></td>
+                        <td class="highlight-red"><strong>$7,500 - $11,250</strong></td>
+                        <td class="highlight-green"><strong>$2,500 - $3,750</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box warning">
+                <h3 style="color: #eab308; margin-bottom: 1rem;">⚠️ Cost Optimization Strategy</h3>
+                <p style="color: #e0e6ed;">With lower package pricing, we must optimize labor costs:</p>
+                <ul style="margin-top: 1rem; margin-left: 2rem; color: #e0e6ed;">
+                    <li><strong>Standardize workflows:</strong> Use templates and automation</li>
+                    <li><strong>Reduce setup time:</strong> Target 30-40 hours instead of 46-71</li>
+                    <li><strong>Leverage pre-built components:</strong> Industry templates, common integrations</li>
+                    <li><strong>Efficient resource allocation:</strong> Junior team members for standard tasks</li>
+                    <li><strong>Batch similar setups:</strong> Economy of scale for multiple clients</li>
+                </ul>
+            </div>
+
+            <h3 style="color: #dc2626; margin: 3rem 0 1rem;">Optimized Setup Labor Breakdown</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Hours (Optimized)</th>
+                        <th>Cost @ $100/hr</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Discovery & Planning (streamlined)</td>
+                        <td>6-8 hrs</td>
+                        <td class="highlight-red">$600-800</td>
+                    </tr>
+                    <tr>
+                        <td>Retell AI Config (using templates)</td>
+                        <td>8-10 hrs</td>
+                        <td class="highlight-red">$800-1,000</td>
+                    </tr>
+                    <tr>
+                        <td>GHL Setup (pre-built workflows)</td>
+                        <td>6-10 hrs</td>
+                        <td class="highlight-red">$600-1,000</td>
+                    </tr>
+                    <tr>
+                        <td>Knowledge Base & Testing</td>
+                        <td>6-8 hrs</td>
+                        <td class="highlight-red">$600-800</td>
+                    </tr>
+                    <tr>
+                        <td>Integration & QA</td>
+                        <td>4-6 hrs</td>
+                        <td class="highlight-red">$400-600</td>
+                    </tr>
+                    <tr style="background: rgba(220, 38, 38, 0.1);">
+                        <td><strong>TOTAL OPTIMIZED LABOR</strong></td>
+                        <td><strong>30-42 hrs</strong></td>
+                        <td class="highlight-red"><strong>$3,000-$4,200</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="profit-grid">
+                <div class="profit-card">
+                    <h3>Setup Margins</h3>
+                    <div class="profit-amount">25%</div>
+                    <p style="color: #8892a6;">Consistent across all packages</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>Best Package Profit</h3>
+                    <div class="profit-amount">$3,750</div>
+                    <p style="color: #8892a6;">Full System at high end</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>Cash Flow Model</h3>
+                    <div class="profit-amount">25%</div>
+                    <p style="color: #8892a6;">Upfront deposit structure</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business Scaling Projections -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 Morphe Labs Scaling Projections</h2>
+            <p class="section-subtitle">10-client and 50-client portfolio with new pricing</p>
+
+            <h3 style="color: #22c55e; margin: 2rem 0 1rem;">10-Client Portfolio Analysis</h3>
+            <table class="data-table">
+                <tbody>
+                    <tr>
+                        <td>Setup revenue (10 clients × $8,500 avg)</td>
+                        <td class="highlight-green" style="text-align: right; font-size: 1.3rem;"><strong>$85,000</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Setup costs (optimized labor @ $3,600 avg)</td>
+                        <td class="highlight-red" style="text-align: right;">($36,000)</td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.1);">
+                        <td><strong>Initial Setup Gross Profit (25%)</strong></td>
+                        <td class="highlight-green" style="text-align: right; font-size: 1.5rem;"><strong>$21,250</strong></td>
+                    </tr>
+                    <tr><td colspan="2" style="height: 1rem;"></td></tr>
+                    <tr>
+                        <td>Monthly usage revenue (10 clients × 4,000 min @ $0.17)</td>
+                        <td class="highlight-green" style="text-align: right;"><strong>$6,800/mo</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Monthly usage costs (40,000 min @ $0.125)</td>
+                        <td class="highlight-red" style="text-align: right;">($5,000/mo)</td>
+                    </tr>
+                    <tr>
+                        <td>Platform costs (GHL + phone numbers)</td>
+                        <td class="highlight-red" style="text-align: right;">($327/mo)</td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.1);">
+                        <td><strong>Monthly Net Profit</strong></td>
+                        <td class="highlight-green" style="text-align: right; font-size: 1.3rem;"><strong>$1,473/mo</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Annual Recurring Revenue</td>
+                        <td class="highlight-yellow" style="text-align: right; font-size: 1.3rem;"><strong>$81,600</strong></td>
+                    </tr>
+                    <tr style="background: rgba(34, 197, 94, 0.15);">
+                        <td><strong>TOTAL YEAR 1 PROFIT</strong></td>
+                        <td class="highlight-green" style="text-align: right; font-size: 1.8rem;"><strong>$38,926</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #22c55e; margin: 3rem 0 1rem;">50-Client Scaling Model</h3>
+            <div class="profit-grid">
+                <div class="profit-card">
+                    <h3>Setup Revenue</h3>
+                    <div class="profit-amount">$425,000</div>
+                    <p style="color: #8892a6;">50 clients × $8,500 avg</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>Setup Costs</h3>
+                    <div class="profit-amount" style="color: #dc2626;">$180,000</div>
+                    <p style="color: #8892a6;">Optimized labor costs</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>Setup Profit (25%)</h3>
+                    <div class="profit-amount">$106,250</div>
+                    <p style="color: #8892a6;">One-time gross profit</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>Monthly Recurring</h3>
+                    <div class="profit-amount">$7,365</div>
+                    <p style="color: #8892a6;">Per month profit</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>Annual Recurring</h3>
+                    <div class="profit-amount">$88,380</div>
+                    <p style="color: #8892a6;">Year 1 usage profit</p>
+                </div>
+
+                <div class="profit-card">
+                    <h3>YEAR 1 TOTAL</h3>
+                    <div class="profit-amount">$194,630</div>
+                    <p style="color: #8892a6;">Setup + 12 months recurring</p>
+                </div>
+            </div>
+
+            <div class="info-box success">
+                <h3 style="color: #22c55e; margin-bottom: 1rem;">🚀 Morphe Labs Growth Strategy</h3>
+                <ul style="margin-left: 2rem; color: #e0e6ed;">
+                    <li><strong>Competitive pricing:</strong> Lower entry point attracts more clients</li>
+                    <li><strong>Consistent margins:</strong> 25% profit on both setup and usage</li>
+                    <li><strong>Scalable operations:</strong> Platform costs stay at ~$300/mo regardless of client count</li>
+                    <li><strong>Recurring revenue focus:</strong> Usage-based model compounds over time</li>
+                    <li><strong>High lifetime value:</strong> Typical client stays 3-5+ years</li>
+                    <li><strong>Efficiency gains:</strong> Each new client is faster to onboard</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Competitive Strategy -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 Morphe Labs Market Positioning</h2>
+            <p class="section-subtitle">Strategic positioning with new competitive pricing</p>
+
+            <h3 style="color: #dc2626; margin: 2rem 0 1rem;">Competitive Advantages</h3>
+            <ul class="strategy-list">
+                <li><strong>Value pricing:</strong> $2,500-$15,000 packages vs. competitors at $8,000-$25,000+</li>
+                <li><strong>Transparent per-minute:</strong> $0.17/min vs. market average $0.20-0.30/min</li>
+                <li><strong>All-inclusive:</strong> 31+ languages included, not add-on ($800-1,500 elsewhere)</li>
+                <li><strong>Fast deployment:</strong> 2-4 weeks vs. industry standard 6-12 weeks</li>
+                <li><strong>White-label advantage:</strong> Clients can't price shop our vendors</li>
+                <li><strong>Proven results:</strong> 94.2% success rate, 4.6/5 satisfaction</li>
+            </ul>
+
+            <h3 style="color: #dc2626; margin: 3rem 0 1rem;">Pricing Psychology</h3>
+            <ul class="strategy-list">
+                <li><strong>Tiered entry points:</strong> $2,500 starter gets foot in door, upsell to $15k full system</li>
+                <li><strong>Volume justification:</strong> Usage-based pricing feels fair and transparent</li>
+                <li><strong>ROI focus:</strong> Lead with 60-80% cost savings vs. human employees</li>
+                <li><strong>No training required:</strong> Emphasize 6-12 month training cost avoided</li>
+                <li><strong>Enterprise language:</strong> "System" and "platform" vs. "chatbot" or "automation"</li>
+            </ul>
+
+            <h3 style="color: #dc2626; margin: 3rem 0 1rem;">Sales Strategy</h3>
+            <ul class="strategy-list">
+                <li><strong>Lead with ROI calculator:</strong> Show $6,525,000 annual savings for 50k calls/mo</li>
+                <li><strong>Pilot programs:</strong> Start small (inbound $2,500), expand to full system</li>
+                <li><strong>Industry packages:</strong> Healthcare, legal, real estate pre-configured solutions</li>
+                <li><strong>Case studies:</strong> Booking success 96.8%, qualified leads at $2.80 each</li>
+                <li><strong>Risk reversal:</strong> 25% deposit, 75% after successful testing/deployment</li>
+            </ul>
+        </section>
+
+        <!-- Critical Reminders -->
+        <section class="section internal">
+            <h2 class="section-title">🔒 CRITICAL REMINDERS</h2>
+            
+            <div class="info-box" style="background: rgba(220, 38, 38, 0.2); border: 3px solid #dc2626;">
+                <h3 style="color: #fca5a5; margin-bottom: 1rem; font-size: 1.5rem;">⚠️ NEVER SHARE WITH CLIENTS:</h3>
+                <ul style="margin-left: 2rem; color: #fca5a5; font-size: 1.1rem; line-height: 2;">
+                    <li>Vendor names (Retell AI, GoHighLevel, ElevenLabs, OpenAI)</li>
+                    <li>Actual per-minute costs ($0.125)</li>
+                    <li>Internal labor hours or rates</li>
+                    <li>Profit margins (25% setup, 26.5% usage)</li>
+                    <li>This document or any internal analysis</li>
+                    <li>Platform subscription costs ($297/mo GHL)</li>
+                </ul>
+            </div>
+
+            <div class="info-box success" style="margin-top: 2rem;">
+                <h3 style="color: #22c55e; margin-bottom: 1rem; font-size: 1.3rem;">✅ ALWAYS PRESENT AS:</h3>
+                <ul style="margin-left: 2rem; color: #86efac;">
+                    <li>"Morphe Labs AI Voice Agent System"</li>
+                    <li>"Our Custom AI System"</li>
+                    <li>"Proprietary conversational AI technology"</li>
+                    <li>Focus on outcomes, not technology stack</li>
+                    <li>Lead with ROI and business value</li>
+                    <li>Emphasize training cost avoidance (6-12 months saved)</li>
+                </ul>
+            </div>
+
+            <div class="info-box warning" style="margin-top: 2rem;">
+                <h3 style="color: #eab308; margin-bottom: 1rem;">💼 Key Talking Points</h3>
+                <ul style="margin-left: 2rem; color: #e0e6ed;">
+                    <li><strong>No training period:</strong> "Traditional employees need 6-12 months training. Our AI works day one."</li>
+                    <li><strong>Cost comparison:</strong> "One employee costs $3,500-5,000/mo. Our AI handles 10,000+ calls for less."</li>
+                    <li><strong>Transparency:</strong> "Simple per-minute billing at $0.17. No hidden fees, no surprises."</li>
+                    <li><strong>Global scale:</strong> "31+ languages included. Speak to customers worldwide in their native tongue."</li>
+                    <li><strong>Enterprise security:</strong> "HIPAA, SOC 2, GDPR compliant out of the box. Bank-grade encryption."</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <div style="background: rgba(220, 38, 38, 0.1); padding: 2rem; text-align: center; margin-top: 4rem; border-top: 2px solid #dc2626;">
+        <p style="color: #dc2626; font-weight: 700; font-size: 1.2rem;">🔒 MORPHE LABS CONFIDENTIAL - FOR INTERNAL USE ONLY 🔒</p>
+        <p style="color: #8892a6; margin-top: 0.5rem;">This document contains sensitive business information and must not be shared outside the organization</p>
+        <p style="color: #8892a6; margin-top: 0.5rem;">www.morphelabs.org</p>
+    </div>
+</body>
+</html>
